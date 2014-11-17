@@ -36,7 +36,7 @@ The first uses a simple XML response developed for CAS version 2.0 while the sec
 Both filters work in a simple web app but when trying to configure the Biocache application with the SAML filter there was a conflict with SAX parser dependencies used by the CAS Java client and those of the Biocache app. I recommend using the CAS 2.0 filter for its simplicity.
 
 ####HttpServletRequestWrapper Filter
-The HttpServletRequestWrapper Filter wraps the normal HttpServletRequest with a wrapper that overrides the following methods to provide data from the CAS Assertion:
+The HttpServletRequestWrapper Filter wraps the normal HttpServletRequest with a wrapper that overrides the following methods to provide data from the CAS Assertion:  
 **getUserPrincipal()**  
 Returns a `org.jasig.cas.client.authentication.AttributePrincipal` that implements `getAttributes()` that returns user attributes as a Map of key/value pairs. Attribute keys currently returned are:  
 * email
@@ -44,14 +44,11 @@ Returns a `org.jasig.cas.client.authentication.AttributePrincipal` that implemen
 * firstname
 * lastname
 
-
 **getRemoteUser()**  
 Returns the authenticated user's ID or null if not authenticated.
 
-
 **isUserInRole(String role)**  
 Returns true if the specified role is in the user's authority attribute.
-
 
 ####URI Filter
 Optional meta filter that provides filtering based on URI patterns that require authentication (and thus redirection) to the CAS server. There are 3 possible filter configurations and these filtering criteria are applied in the following order:
