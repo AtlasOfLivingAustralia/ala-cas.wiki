@@ -1,93 +1,71 @@
-=== Introduction ===
+###Introduction
+The ALA has deployed the Central Authentication Service [version 3.4.2](http://www.jasig.org/cas) to provide single sign-on authentication for ALA applications.  
+A Java web application integrates with CAS by configuring a series of context-params and filters in the application's [web.xml](https://github.com/AtlasOfLivingAustralia/ala-cas/blob/master/src/main/webapp/WEB-INF/web.xml). See [CAS Java  Client v3.1](https://wiki.jasig.org/display/CASC/Configuring+the+JA-SIG+CAS+Client+for+Java+in+the+web.xml) for details.
 
-The ALA has deployed the [http://www.jasig.org/cas Central Authentication Service] (version 3.4.2) to provide single sign-on authentication for ALA applications.
+If you are impatient go to the sample web.xml code [bellow](#example-web.xml-configuration).
 
-A Java web application integrates with CAS by configuring a series of context-params and filters in the application's web.xml.  See [https://wiki.jasig.org/displ\
-ay/CASC/Configuring+the+JA-SIG+CAS+Client+for+Java+in+the+web.xml CAS Java  Client v3.1] for details.
+###CAS Client for Java
+Integrating a Java webapp with CAS requires declaring three filters in the order listed (below) in the app's deployment descriptor  (web.xml),  To provide a finer control over which URIs are subject to the CAS client filters we have provided a URIFilter that uses a list of regular expression patterns to determine the URIs to be authenticated.  
+* [Authentication Filter](#authentication-filter)
+* [Ticket Validation Filter (choice of 2)](#ticket-validation-filter)
+* [HttpServletRequestWrapper Filter](#httpservletrequestwrapper-filter)
 
-If you are impatient go to the sample web.xml code [Authentication#Example_web.xml_configuration here].
+Diagrams courtesy of [Aubry, Mathieu and Marchal](http://www.esup-portail.org/consortium/espace/SSO_1B/cas/eunis2004/cas-eunis2004-article.pdf).
 
-=== CAS Client for Java ===
+####Authentication Filter
+The Authentication filter determines whether the application user is authenticated or not.  This filter redirects to the CAS server and if the user is not authenticated the CAS login page is rendered.  If the entered credentials (id & password) are valid CAS redirects back to the client application. When the user is authenticated CAS creates a Ticket Granting Cookie (TGC) which is sent to the browser. If the user is already authenticated then the CAS server transparently redirects back to the calling application.
 
-Integrating a Java webapp with CAS requires declaring three filters in the order listed (below) in the app's deployment descriptor  (web.xml),  To provide a fine\
-r control over which URIs are subject to the CAS client filters we have provided a URIFilter that uses a list of regular expression patterns to determine the URI\
-s to be authenticated.
+![Alt text](http://ala-bie.googlecode.com/svn/trunk/ala-cas-client/docs/CAS-Authentication.png)
 
-  # Authentication Filter
-  # Ticket Validation Filter (choice of 2)
-  # HttpServletRequestWrapper Filter
+The TGC is secure (only transmitted to the CAS server via SSL) and opaque (contains no user information).  The TGC's name is CASTGC and expires either when the user's browser is closed or after 3 months if the "Remember Me" option was selected on the Login page.
 
-Diagrams courtesy of [http://www.esup-portail.org/consortium/espace/SSO_1B/cas/eunis2004/cas-eunis2004-article.pdf Aubry, Mathieu and Marchal].
+When the CAS server redirects an authenticated user to the calling service (application) a Service Ticket is delivered as a URI parameter.  The ST is an opaque one-time ticket that is valid only for the calling application for a short period.
 
-==== Authentication Filter ====
-The Authentication filter determines whether the application user is authenticated or not.  This filter redirects to the CAS server and if the user is not authen\
-ticated the CAS login page is rendered.  If the entered credentials (id & password) are valid CAS redirects back to the client application. When the user is auth\
-enticated CAS creates a Ticket Granting Cookie (TGC) which is sent to the browser. If the user is already authenticated then the CAS server transparently redirec\
-ts back to the calling application.
+![Alt text](http://ala-bie.googlecode.com/svn/trunk/ala-cas-client/docs/CAS-Redirection.png)
 
- http://ala-bie.googlecode.com/svn/trunk/ala-cas-client/docs/CAS-Authentication.png
+The default behaviour of rendering the CAS login page (if not authenticated) can be disabled by declaring the init-parameter `gateway=true`. Gateway mode enables the application to make authenticating optional with the provision of a login link. The format of the login URL is `https://auth.org.au/cas/login?service=<serviceURL>` where serviceURL is the URL of the application web page containing the login link that CAS uses to redirect back to the app.
 
-The TGC is secure (only transmitted to the CAS server via SSL) and opaque (contains no user information).  The TGC's name is CASTGC and expires either when the u\
-ser's browser is closed or after 3 months if the "Remember Me" option was selected on the Login page.
-
-When the CAS server redirects an authenticated user to the calling service (application) a Service Ticket is delivered as a URI parameter.  The ST is an opaque o\
-ne-time ticket that is valid only for the calling application for a short period.
-
- http://ala-bie.googlecode.com/svn/trunk/ala-cas-client/docs/CAS-Redirection.png
-
-The default behaviour of rendering the CAS login page (if not authenticated) can be disabled by declaring the init-parameter `gateway=true`. Gateway mode enables\
- the application to make authenticating optional with the provision of a login link. The format of the login URL is `https://auth.org.au/cas/login?service=<servi\
-ceURL>` where serviceURL is the URL of the application web page containing the login link that CAS uses to redirect back to the app.
-
-==== Ticket Validation Filter ====
+####Ticket Validation Filter
 The Ticket Validation Filter validates the Service Ticket via an HTTP request to the CAS server and receives properties of the authenticated user in response.
 
- http://ala-bie.googlecode.com/svn/trunk/ala-cas-client/docs/CAS-ST-Validation.png
+![Alt text](http://ala-bie.googlecode.com/svn/trunk/ala-cas-client/docs/CAS-ST-Validation.png)
 
-There are 2 validation filters provided by the CAS Java client.
+There are 2 validation filters provided by the CAS Java client:
+* `Cas20ProxyReceivingTicketValidationFilter`
+* `Saml11TicketValidationFilter`
 
- * `Cas20ProxyReceivingTicketValidationFilter` or
- * `Saml11TicketValidationFilter`
+The first uses a simple XML response developed for CAS version 2.0 while the second uses a Security Assertion Markup Language (SAML v1.1) SOAP response. Both filters work in a simple web app but when trying to configure the Biocache application with the SAML filter there was a conflict with SAX parser dependencies used by the CAS Java client and those of the Biocache app. I recommend using the CAS 2.0 filter for its simplicity.
 
-The first uses a simple XML response developed for CAS version 2.0 while the second uses a Security Assertion Markup Language (SAML v1.1) SOAP response.
+####HttpServletRequestWrapper Filter
+The HttpServletRequestWrapper Filter wraps the normal HttpServletRequest with a wrapper that overrides the following methods to provide data from the CAS Assertion:
+#####getUserPrincipal()
+Returns a `org.jasig.cas.client.authentication.AttributePrincipal` that implements `getAttributes()` that returns user attributes as a Map of key/value pairs. Attribute keys currently returned are:  
+* email
+* authority
+* firstname
+* lastname
 
-Both filters work in a simple web app but when trying to configure the Biocache application with the SAML filter there was a conflict with SAX parser dependencie\
-s used by the CAS Java client and those of the Biocache app. I recommend using the CAS 2.0 filter for its simplicity.
 
-==== HttpServletRequestWrapper Filter ====
-The HttpServletRequestWrapper Filter wraps the normal HttpServletRequest with a wrapper that overrides the following methods to provide data from the CAS Asserti\
-on:
-
-===== getUserPrincipal() =====
-Returns a `org.jasig.cas.client.authentication.AttributePrincipal` that implements `getAttributes()` that returns user attributes as a Map of key/value pairs. At\
-tribute keys currently returned are,
-
- * email
- * authority
- * firstname
- * lastname
-
-===== getRemoteUser() =====
+#####getRemoteUser()
 Returns the authenticated user's ID or null if not authenticated.
 
-===== isUserInRole(String role) =====
+
+#####isUserInRole(String role)
 Returns true if the specified role is in the user's authority attribute.
 
-==== URI Filter ====
-Optional meta filter that provides filtering based on URI patterns that require authentication (and thus redirection) to the CAS server. There are 3 possible fil\
-ter configurations and these filtering criteria are applied in the following order,
 
-|| *Criterion* || *context-param* || *Required* || *Description* ||
-|| URI exclusion || uriExclusionFilterPattern || No || URIs that should not be subject to CAS authentication ||
-|| URI inclusion || uriFilterPattern || No || URIs that are to be subject to CAS authentication ||
-|| Only if logged in || authenticateOnlyIfLoggedInFilterPattern || No || URIs that should be subject to CAS authentication only if logged in (indicated by the pr\
-esence of the ALA-Auth cookie) ||
+####URI Filter
+Optional meta filter that provides filtering based on URI patterns that require authentication (and thus redirection) to the CAS server. There are 3 possible filter configurations and these filtering criteria are applied in the following order:
 
+|Criterion        |context-param            |Required|Description|
+|:----------------|:------------------------|:-------|:----------|
+|URI exclusion    |`uriExclusionFilterPattern`|No      |URIs that should not be subject to CAS authentication|
+|URI inclusion    |`uriFilterPattern`         |No      |URIs that are to be subject to CAS authentication    |
+|Only if logged in|`authenticateOnlyIfLoggedInFilterPattern`|No|URIs that should be subject to CAS authentication only if logged in (indicated by the presence of the ALA-Auth cookie)|
 The list of URI patterns is specified as a comma delimited list of regular expressions in a `<context-param>`.
 
-=== Example web.xml configuration ===
-
-{{{
+###Example web.xml configuration
+```xml
     <!-- CAS Authentication related properties -->
     <context-param>
         <!-- Parameter used by CAS filters -->
@@ -159,11 +137,10 @@ The list of URI patterns is specified as a comma delimited list of regular expre
         <filter-name>CAS HttpServletRequest Wrapper Filter</filter-name>
         <url-pattern>/*</url-pattern>
     </filter-mapping>
-}}}
+```
 
-=== Maven dependencies ===
-
-{{{
+###Maven dependencies
+```xml
     <!--  Central Authorisation Service (CAS) client -->
     <dependency>
         <groupId>org.jasig.cas.client</groupId>
@@ -179,4 +156,4 @@ The list of URI patterns is specified as a comma delimited list of regular expre
         <type>jar</type>
         <scope>compile</scope>
     </dependency>
-}}}
+```
