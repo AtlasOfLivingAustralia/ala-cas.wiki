@@ -6,7 +6,8 @@ A Java web application integrates with CAS by configuring a series of context-pa
 If you are impatient go to the sample web.xml code [bellow](#example-web.xml-configuration).
 
 ###CAS Client for Java
-Integrating a Java webapp with CAS requires declaring three filters in the order listed (below) in the app's deployment descriptor  (web.xml),  To provide a finer control over which URIs are subject to the CAS client filters we have provided a URIFilter that uses a list of regular expression patterns to determine the URIs to be authenticated.  
+Integrating a Java webapp with CAS requires declaring three filters in the order listed (below) in the app's deployment descriptor  (web.xml),  To provide a finer control over which URIs are subject to the CAS client filters we have provided a URIFilter that uses a list of regular expression patterns to determine the URIs to be authenticated.
+
 1. [Authentication Filter](#authentication-filter)
 2. [Ticket Validation Filter (choice of 2)](#ticket-validation-filter)
 3. [HttpServletRequestWrapper Filter](#httpservletrequestwrapper-filter)
@@ -14,17 +15,17 @@ Integrating a Java webapp with CAS requires declaring three filters in the order
 Diagrams courtesy of [Aubry, Mathieu and Marchal](http://www.esup-portail.org/consortium/espace/SSO_1B/cas/eunis2004/cas-eunis2004-article.pdf).
 
 ####Authentication Filter
-The Authentication filter determines whether the application user is authenticated or not.  This filter redirects to the CAS server and if the user is not authenticated the CAS login page is rendered.  If the entered credentials (id & password) are valid CAS redirects back to the client application. When the user is authenticated CAS creates a Ticket Granting Cookie (TGC) which is sent to the browser. If the user is already authenticated then the CAS server transparently redirects back to the calling application.
+The Authentication filter determines whether the application user is authenticated or not.  This filter redirects to the CAS server and if the user is not authenticated the CAS login page is rendered.  If the entered credentials (id & password) are valid CAS redirects back to the client application. When the user is authenticated CAS creates a Ticket Granting Cookie (TGC) which is sent to the browser. If the user is already authenticated then the CAS server transparently redirects back to the calling application.  
 ![Alt text](http://ala-bie.googlecode.com/svn/trunk/ala-cas-client/docs/CAS-Authentication.png)
 
 The TGC is secure (only transmitted to the CAS server via SSL) and opaque (contains no user information).  The TGC's name is CASTGC and expires either when the user's browser is closed or after 3 months if the "Remember Me" option was selected on the Login page.  
-When the CAS server redirects an authenticated user to the calling service (application) a Service Ticket is delivered as a URI parameter.  The ST is an opaque one-time ticket that is valid only for the calling application for a short period.
+When the CAS server redirects an authenticated user to the calling service (application) a Service Ticket is delivered as a URI parameter.  The ST is an opaque one-time ticket that is valid only for the calling application for a short period.  
 ![Alt text](http://ala-bie.googlecode.com/svn/trunk/ala-cas-client/docs/CAS-Redirection.png)
 
 The default behaviour of rendering the CAS login page (if not authenticated) can be disabled by declaring the init-parameter `gateway=true`. Gateway mode enables the application to make authenticating optional with the provision of a login link. The format of the login URL is `https://auth.org.au/cas/login?service=<serviceURL>` where serviceURL is the URL of the application web page containing the login link that CAS uses to redirect back to the app.
 
 ####Ticket Validation Filter
-The Ticket Validation Filter validates the Service Ticket via an HTTP request to the CAS server and receives properties of the authenticated user in response.
+The Ticket Validation Filter validates the Service Ticket via an HTTP request to the CAS server and receives properties of the authenticated user in response.  
 ![Alt text](http://ala-bie.googlecode.com/svn/trunk/ala-cas-client/docs/CAS-ST-Validation.png)
 
 There are 2 validation filters provided by the CAS Java client:
