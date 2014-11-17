@@ -61,7 +61,7 @@ Optional meta filter that provides filtering based on URI patterns that require 
 The list of URI patterns is specified as a comma delimited list of regular expressions in a `<context-param>`.
 
 ###Example web.xml configuration
-{% gist mbohun/4ef049d9a7942938e062 web.xml %}
+<script src="https://gist.github.com/mbohun/34b95b8da748dfa315db.js"></script>
 
 ###Maven configuration
-{% gist mbohun/4ef049d9a7942938e062 pom.xml %}
+<script src="https://gist.github.com/mbohun/43abfc0f0fd03ec03ac6.js"></script>
