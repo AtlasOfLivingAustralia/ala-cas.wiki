@@ -4,7 +4,7 @@ Hack to allow cas configuration to be loaded via a `.properties` file.
 ###Details
 There is a new version of the ALA CAS Client that allows configuration to be externalised in a `.properties` file. CAS will look for the properties file to be supplied as JNDI environment variable.  
 To use this:  
-**Include the correct version in your pom.xml**
+**1. Include the correct version in your pom.xml**
 ```xml
         <dependency>
             <groupId>au.org.ala</groupId>
@@ -20,7 +20,7 @@ To use this:
             </exclusions>
         </dependency>
 ```
-**Include the JNDI environment variable in the web.xml**
+**2. Include the JNDI environment variable in the web.xml**
 ```xml
 <!--  Set up the default JNDI entry for the prepertiesFile -->
     <env-entry>
@@ -29,7 +29,7 @@ To use this:
         <env-entry-type>java.lang.String</env-entry-type>
     </env-entry>
 ```
-**Add the external configuration to the properties file**
+**3. Add the external configuration to the properties file**
 ```properties
 serverName=http://ozcam.ala.org.au
 casServerName=https://auth.ala.org.au
