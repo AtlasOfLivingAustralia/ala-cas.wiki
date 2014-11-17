@@ -52,6 +52,7 @@ Returns true if the specified role is in the user's authority attribute.
 
 ####URI Filter
 Optional meta filter that provides filtering based on URI patterns that require authentication (and thus redirection) to the CAS server. There are 3 possible filter configurations and these filtering criteria are applied in the following order:
+
 |Criterion        |context-param            |Required|Description|
 |:----------------|:------------------------|:-------|:----------|
 |URI exclusion    |uriExclusionFilterPattern|No      |URIs that should not be subject to CAS authentication|
