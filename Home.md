@@ -1,1 +1,2 @@
-Welcome to the ala-cas wiki!
+[Cas external configuration](CAS-external-configuration)
+
