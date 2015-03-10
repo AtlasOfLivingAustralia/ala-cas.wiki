@@ -46,7 +46,8 @@ Sometime non CAS properties can prevent the upstream filters from performing cor
 ```properties
 casProperties=casServerLoginUrl,serverName,centralServer,casServerName,uriFilterPattern,uriExclusionFilter,authenticateOnlyIfLoggedInFilterPattern,casServerLoginUrlPrefix,gateway,casServerUrlPrefix,contextPath
 ```
-see [jasig cas client](https://github.com/Jasig/java-cas-client/blob/master/cas-client-core/src/main/java/org/jasig/cas/client/configuration/ConfigurationKeys.java) for full list of keys/properties supported.  
+see [jasig cas client](https://github.com/Jasig/java-cas-client/blob/master/cas-client-core/src/main/java/org/jasig/cas/client/configuration/ConfigurationKeys.java) for full list of keys/properties supported.
+
 If you wish to turn off CAS add this to `.properties` file:
 ```properties
 disableCAS=true
