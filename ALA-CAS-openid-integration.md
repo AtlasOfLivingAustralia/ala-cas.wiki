@@ -1,6 +1,6 @@
 ###notes
 
-- current version of [jasig cas](http://jasig.github.io/cas) used by ala-cas is [3.4.2](https://github.com/AtlasOfLivingAustralia/ala-cas/blob/master/pom.xml#L19) - this might be a problem/constraint if some of the functionality related to [openid](http://openid.net) integration is not available in the currently used older version 3.4.2
+- current version of [jasig cas](http://jasig.github.io/cas) used by [ala-cas](https://github.com/AtlasOfLivingAustralia/ala-cas) is [3.4.2](https://github.com/AtlasOfLivingAustralia/ala-cas/blob/master/pom.xml#L19) - this might be a problem/constraint if some of the functionality related to [openid](http://openid.net) integration is not available in the currently used older version 3.4.2
 - possible jasig cas upgrade:
  - [3.5.3](https://github.com/Jasig/cas/releases/tag/v3.5.3) **simple upgrade, build succeeded, looks promising** has to deploy/install and test this version; we might get lucky
  - [4.0.1](https://github.com/Jasig/cas/releases/tag/v4.0.1) simple upgrade, build failed (this would clearly require to update the ala-cas component first) 
