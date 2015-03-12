@@ -2,8 +2,8 @@
 
 - current version of [jasig cas](http://jasig.github.io/cas) used by ala-cas is [3.4.2](https://github.com/AtlasOfLivingAustralia/ala-cas/blob/master/pom.xml#L19) - this might be a problem/constraint if some of the functionality related to openid integration is not available in the currently used older version 3.4.2
 - possible jasig cas upgrade:
- - `3.5.2` simple upgrade, build succeeded, has to deploy/install and test this version
- - `4.0.1` simple upgrade, build failed (this would clearly require to update the ala-cas component first) 
+ - [3.5.3](https://github.com/Jasig/cas/releases/tag/v3.5.3) simple upgrade, build succeeded, has to deploy/install and test this version
+ - [4.0.1](https://github.com/Jasig/cas/releases/tag/v4.0.1) simple upgrade, build failed (this would clearly require to update the ala-cas component first) 
 - simple/naive search for ("any") openid related files in the both latest stable jasig cas streams versions:
 ```
 bash-3.2$ find ~/src/cas-4.0.1 -type file | grep openid | grep -v test | sed -e 's/^.*\/cas\-[0-9]\.[0-9]\.[0-9]\///g'
