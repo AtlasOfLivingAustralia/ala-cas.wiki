@@ -3,3 +3,5 @@
 [CAS external configuration](CAS-external-configuration)
 
 [ALA CAS refactoring](ALA-CAS-refactoring)
+
+[ALA CAS openid integration](ALA-CAS-openid-integration)
