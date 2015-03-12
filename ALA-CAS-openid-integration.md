@@ -4,7 +4,7 @@
 - possible jasig cas upgrade:
  - `3.5.2` simple upgrade, build succeeded, has to deploy/install and test this version
  - `4.0.1` simple upgrade, build failed (this would clearly require to update the ala-cas component first) 
-- simple/naive search for ("any") openid related files in the both latest stable jasig cas streams versions:
+- simple/naive search for ("any") openid related files in the both latest stable jasig cas streams versions:  
   ```
 bash-3.2$ find ~/src/cas-4.0.1 -type file | grep openid | grep -v test | sed -e 's/^.*\/cas\-[0-9]\.[0-9]\.[0-9]\///g'
 cas-server-support-openid/NOTICE
