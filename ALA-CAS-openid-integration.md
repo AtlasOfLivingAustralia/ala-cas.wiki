@@ -90,4 +90,5 @@ CAS is Unavailable
 There was an error trying to complete your request. Please notify your support desk or try again.
 ```
 
-official upgrade guide: https://wiki.jasig.org/display/CASUM/Upgrading
+- official upgrade guide: https://wiki.jasig.org/display/CASUM/Upgrading
+- check/describe/document the diff jasig cas versions and their java version requirements/constraints
