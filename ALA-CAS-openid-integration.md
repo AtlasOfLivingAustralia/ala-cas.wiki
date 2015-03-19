@@ -63,8 +63,9 @@ cas-server-webapp/src/main/webapp/WEB-INF/view/jsp/protocol/openid/user.jsp
 |3.4.9            |                      |
 |3.4.10           |tomcat exception      |
 |3.4.11           |tomcat exception      |
-|3.4.12.1         |                      |
-|3.5              |tomcat exception      |
+|3.4.12           |tomcat exception      |
+|3.4.12.1         |tomcat exception      |
+|3.5.3            |tomcat exception      |
 |4.0.1            |compile errors        |
 
 ```
