@@ -48,3 +48,7 @@ cas-server-webapp/src/main/webapp/WEB-INF/view/jsp/protocol/openid/casOpenIdServ
 cas-server-webapp/src/main/webapp/WEB-INF/view/jsp/protocol/openid/user.jsp
 ```
  - [cas-pac4j-oauth-demo](https://github.com/leleuj/cas-pac4j-oauth-demo) `cas-pac4j-oauth-client-demo` is a demo app of how to use jasig cas to delegate/forward authentication to an OpenID provider (google, facebook, etc.)
+
+|jasig cas version|ala-cas upgrade result|
+|:----------------|:---------------------|
+|3.4.2.1          | ::frog::             |
