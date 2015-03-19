@@ -51,7 +51,7 @@ cas-server-webapp/src/main/webapp/WEB-INF/view/jsp/protocol/openid/user.jsp
 
 |jasig cas version|ala-cas upgrade result|
 |:----------------|:---------------------|
-|3.4.2            |OK (currently used)   |
+|**3.4.2**        |**OK (currently used)**|
 |3.4.2.1          |OK                    |
 |3.4.3            |"CAS is unavailable"  |
 |3.4.3.1          |"CAS is unavailable"  |
@@ -66,5 +66,10 @@ cas-server-webapp/src/main/webapp/WEB-INF/view/jsp/protocol/openid/user.jsp
 |3.4.12.1         |                      |
 |3.5              |tomcat exception      |
 |4.0.1            |compile errors        |
+
+```
+CAS is Unavailable
+There was an error trying to complete your request. Please notify your support desk or try again.
+```
 
 official upgrade guide: https://wiki.jasig.org/display/CASUM/Upgrading
