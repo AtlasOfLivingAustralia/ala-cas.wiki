@@ -51,6 +51,7 @@ cas-server-webapp/src/main/webapp/WEB-INF/view/jsp/protocol/openid/user.jsp
 
 |jasig cas version|ala-cas upgrade result|
 |:----------------|:---------------------|
+|3.4.2            |OK (currently used)   |
 |3.4.2.1          |OK                    |
 |3.4.3            |"CAS is unavailable"  |
 |3.4.3.1          |"CAS is unavailable"  |
