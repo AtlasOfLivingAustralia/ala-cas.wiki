@@ -51,4 +51,17 @@ cas-server-webapp/src/main/webapp/WEB-INF/view/jsp/protocol/openid/user.jsp
 
 |jasig cas version|ala-cas upgrade result|
 |:----------------|:---------------------|
-|3.4.2.1          | ::frog::             |
+|3.4.2.1          |OK                    |
+|3.4.3            |"CAS is unavailable"  |
+|3.4.3.1          |"CAS is unavailable"  |
+|3.4.4            |"CAS is unavailable"  |
+|3.4.5            |"CAS is unavailable"  |
+|**3.4.6**        |tomcat exception      |
+|3.4.7            |                      |
+|3.4.8            |                      |
+|3.4.9            |                      |
+|3.4.10           |tomcat exception      |
+|3.4.11           |tomcat exception      |
+|3.4.12.1         |                      |
+|3.5              |tomcat exception      |
+|4.0.1            |compile errors        |
