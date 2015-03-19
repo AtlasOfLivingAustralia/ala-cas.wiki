@@ -48,20 +48,20 @@ cas-server-webapp/src/main/webapp/WEB-INF/view/jsp/protocol/openid/casOpenIdServ
 cas-server-webapp/src/main/webapp/WEB-INF/view/jsp/protocol/openid/user.jsp
 ```
 ```
-bash-3.2$ find ~/src/cas-3.4.2 -type file | grep openid | grep -v test | sed -e 's/^.*\/openid\//openid\//g'
-/Users/hor22n/src/cas-3.4.2/cas-server-support-openid/pom.xml
-openid/authentication/handler/support/OpenIdCredentialsAuthenticationHandler.java
-openid/authentication/principal/OpenIdCredentials.java
-openid/authentication/principal/OpenIdCredentialsToPrincipalResolver.java
-openid/authentication/principal/OpenIdService.java
-openid/web/flow/OpenIdSingleSignOnAction.java
-openid/web/support/DefaultOpenIdUserNameExtractor.java
-openid/web/support/OpenIdArgumentExtractor.java
-openid/web/support/OpenIdPostUrlHandlerMapping.java
-openid/web/support/OpenIdUserNameExtractor.java
-openid/casOpenIdServiceFailureView.jsp
-openid/casOpenIdServiceSuccessView.jsp
-openid/user.jsp
+bash-3.2$ find ~/src/cas-3.4.2 -type file | grep openid | grep -v test | sed -e 's/^.*\/cas\-[0-9]\.[0-9]\.[0-9]\///g'
+cas-server-support-openid/pom.xml
+cas-server-support-openid/src/main/java/org/jasig/cas/support/openid/authentication/handler/support/OpenIdCredentialsAuthenticationHandler.java
+cas-server-support-openid/src/main/java/org/jasig/cas/support/openid/authentication/principal/OpenIdCredentials.java
+cas-server-support-openid/src/main/java/org/jasig/cas/support/openid/authentication/principal/OpenIdCredentialsToPrincipalResolver.java
+cas-server-support-openid/src/main/java/org/jasig/cas/support/openid/authentication/principal/OpenIdService.java
+cas-server-support-openid/src/main/java/org/jasig/cas/support/openid/web/flow/OpenIdSingleSignOnAction.java
+cas-server-support-openid/src/main/java/org/jasig/cas/support/openid/web/support/DefaultOpenIdUserNameExtractor.java
+cas-server-support-openid/src/main/java/org/jasig/cas/support/openid/web/support/OpenIdArgumentExtractor.java
+cas-server-support-openid/src/main/java/org/jasig/cas/support/openid/web/support/OpenIdPostUrlHandlerMapping.java
+cas-server-support-openid/src/main/java/org/jasig/cas/support/openid/web/support/OpenIdUserNameExtractor.java
+cas-server-webapp/src/main/webapp/WEB-INF/view/jsp/protocol/openid/casOpenIdServiceFailureView.jsp
+cas-server-webapp/src/main/webapp/WEB-INF/view/jsp/protocol/openid/casOpenIdServiceSuccessView.jsp
+cas-server-webapp/src/main/webapp/WEB-INF/view/jsp/protocol/openid/user.jsp
 ```
 
  - [cas-pac4j-oauth-demo](https://github.com/leleuj/cas-pac4j-oauth-demo) `cas-pac4j-oauth-client-demo` is a demo app of how to use jasig cas to delegate/forward authentication to an OpenID provider (google, facebook, etc.)
