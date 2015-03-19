@@ -66,3 +66,5 @@ cas-server-webapp/src/main/webapp/WEB-INF/view/jsp/protocol/openid/user.jsp
 |3.4.12.1         |                      |
 |3.5              |tomcat exception      |
 |4.0.1            |compile errors        |
+
+official upgrade guide: https://wiki.jasig.org/display/CASUM/Upgrading
