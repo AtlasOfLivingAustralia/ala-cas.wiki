@@ -67,23 +67,24 @@ cas-server-webapp/src/main/webapp/WEB-INF/view/jsp/protocol/openid/user.jsp
  - [cas-pac4j-oauth-demo](https://github.com/leleuj/cas-pac4j-oauth-demo) `cas-pac4j-oauth-client-demo` is a demo app of how to use jasig cas to delegate/forward authentication to an OpenID provider (google, facebook, etc.)
 
 |jasig cas version|ala-cas upgrade result|
-|:----------------|:---------------------|
-|**3.4.2**        |**OK (currently used)**|
-|3.4.2.1          |OK                    |
-|3.4.3            |"CAS is unavailable"  |
-|3.4.3.1          |"CAS is unavailable"  |
-|3.4.4            |"CAS is unavailable"  |
-|3.4.5            |"CAS is unavailable"  |
-|**3.4.6**        |**tomcat exception**  |
-|3.4.7            |tomcat exception      |
-|3.4.8            |tomcat exception      |
-|3.4.9            |tomcat exception      |
-|3.4.10           |tomcat exception      |
-|3.4.11           |tomcat exception      |
-|3.4.12           |tomcat exception      |
-|3.4.12.1         |tomcat exception      |
-|3.5.3            |tomcat exception      |
-|4.0.1            |~~compile errors~~    |
+|:-----------------|:---------------------|
+|**3.4.2**         |**OK (currently used)**|
+|3.4.2.1           |OK                    |
+|3.4.3             |"CAS is unavailable"  |
+|3.4.3.1           |"CAS is unavailable"  |
+|3.4.4             |"CAS is unavailable"  |
+|3.4.5             |"CAS is unavailable"  |
+|**3.4.6**         |**tomcat exception**  |
+|3.4.7             |tomcat exception      |
+|3.4.8             |tomcat exception      |
+|3.4.9             |tomcat exception      |
+|3.4.10            |tomcat exception      |
+|3.4.11            |tomcat exception      |
+|3.4.12            |tomcat exception      |
+|3.4.12.1          |tomcat exception      |
+|3.5.3             |tomcat exception      |
+|**4.0.1**         |~~compile errors~~ fixed |
+|**4.1.0-SNAPSHOT**|
 
 ```
 CAS is Unavailable
