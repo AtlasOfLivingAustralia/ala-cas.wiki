@@ -83,7 +83,7 @@ cas-server-webapp/src/main/webapp/WEB-INF/view/jsp/protocol/openid/user.jsp
 |3.4.12           |tomcat exception      |
 |3.4.12.1         |tomcat exception      |
 |3.5.3            |tomcat exception      |
-|4.0.1            |compile errors        |
+|4.0.1            |~~compile errors~~    |
 
 ```
 CAS is Unavailable
