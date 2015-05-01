@@ -75,9 +75,9 @@ cas-server-webapp/src/main/webapp/WEB-INF/view/jsp/protocol/openid/user.jsp
 |3.4.4            |"CAS is unavailable"  |
 |3.4.5            |"CAS is unavailable"  |
 |**3.4.6**        |**tomcat exception**  |
-|3.4.7            |                      |
-|3.4.8            |                      |
-|3.4.9            |                      |
+|3.4.7            |tomcat exception      |
+|3.4.8            |tomcat exception      |
+|3.4.9            |tomcat exception      |
 |3.4.10           |tomcat exception      |
 |3.4.11           |tomcat exception      |
 |3.4.12           |tomcat exception      |
