@@ -18,8 +18,41 @@ The best/easiest (if not the only) approach to upgrade your existing cas project
 In our case we want to use the jasig cas version with "the best support" for OpenID, **however we have to take into the consideration that Google just deprecated OpenID** (at the end of April 2015, see: https://developers.google.com/identity/protocols/OpenID2) in favour of [OpenID Connect](https://developers.google.com/identity/protocols/OpenIDConnect) and/or: http://openid.net/connect/faq
 
 ####Setup from scratch a new jasig cas maven overlay project 
-All of my attempts to simply upgrade the existing ALA cas (based on jasig cas 3.4.2) to the latest stable version of jasig cas 4.0.1 failed. Even if you painstakingly upgrade all the `JASIG_CAS_ROOT/src/main/webapp/WEB-INF` xml files, and there are no exceptions of cas deploy, the cas won't work and you get a lot of runtime exceptions without specific details.
-  
+All of my attempts to simply upgrade the existing ALA cas (based on jasig cas 3.4.2) to the latest stable version of jasig cas 4.0.1 failed. Even if you painstakingly upgrade all the `JASIG_CAS_ROOT/src/main/webapp/WEB-INF` xml files, and there are no exceptions on cas deploy, the cas won't work and you get a lot of runtime exceptions without specific details, for example:
+```
+2015-04-29 01:22:02,089 ERROR [org.jasig.cas.web.init.SafeDispatcherServlet] - <SafeDispatcherServlet: 
+The Spring DispatcherServlet we wrap threw on init.
+But for our having caught this error, the servlet would not have initialized.>
+java.lang.NoSuchMethodError: org.springframework.web.context.support.WebApplicationContextUtils.initServletPropertySources(Lorg/springframework/core/env/MutablePropertySources;Ljavax/servlet/ServletContext;Ljavax/servlet/ServletConfig;)V
+        at org.springframework.web.context.support.StandardServletEnvironment.initPropertySources(StandardServletEnvironment.java:94)
+        at org.springframework.web.servlet.FrameworkServlet.configureAndRefreshWebApplicationContext(FrameworkServlet.java:644)
+        at org.springframework.web.servlet.FrameworkServlet.createWebApplicationContext(FrameworkServlet.java:599)
+        at org.springframework.web.servlet.FrameworkServlet.createWebApplicationContext(FrameworkServlet.java:665)
+        at org.springframework.web.servlet.FrameworkServlet.initWebApplicationContext(FrameworkServlet.java:518)
+        at org.springframework.web.servlet.FrameworkServlet.initServletBean(FrameworkServlet.java:459)
+        at org.springframework.web.servlet.HttpServletBean.init(HttpServletBean.java:136)
+        at javax.servlet.GenericServlet.init(GenericServlet.java:158)
+        at org.jasig.cas.web.init.SafeDispatcherServlet.init(SafeDispatcherServlet.java:76)
+        at org.apache.catalina.core.StandardWrapper.initServlet(StandardWrapper.java:1279)
+        at org.apache.catalina.core.StandardWrapper.loadServlet(StandardWrapper.java:1192)
+        at org.apache.catalina.core.StandardWrapper.load(StandardWrapper.java:1087)
+        at org.apache.catalina.core.StandardContext.loadOnStartup(StandardContext.java:5210)
+        at org.apache.catalina.core.StandardContext.startInternal(StandardContext.java:5493)
+        at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:150)
+        at org.apache.catalina.core.ContainerBase.addChildInternal(ContainerBase.java:901)
+        at org.apache.catalina.core.ContainerBase.addChild(ContainerBase.java:877)
+        at org.apache.catalina.core.StandardHost.addChild(StandardHost.java:632)
+        at org.apache.catalina.startup.HostConfig.deployWAR(HostConfig.java:1073)
+        at org.apache.catalina.startup.HostConfig$DeployWar.run(HostConfig.java:1857)
+        at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:471)
+        at java.util.concurrent.FutureTask.run(FutureTask.java:262)
+        at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+        at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:615)
+        at java.lang.Thread.run(Thread.java:745)
+```
+Most likely because of jasig cas depending on some (newer) version of spring, spring-security, etc.
+To avoid these types of problems it is much easier to setup a new cas maven overlay project, that should pull in all the dependencies and then add your cas modifications into the generated boilerplate".
+
 ####Port your existing cas modifications to the newly setup cas project
 This was in fact the easiest/smoothest.
 
