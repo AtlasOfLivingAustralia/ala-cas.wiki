@@ -11,18 +11,30 @@ The best/easiest (if not the only) approach to upgrade your existing cas project
 2. [Setup from scratch a new jasig cas maven overlay project](#setup-from-scratch-a-new-jasig-cas-maven-overlay-project)
 3. [Port your existing cas modifications to the newly setup cas project](#port-your-existing-cas-modifications-to-the-newly-setup-cas-project)
 4. [Adjust your existing cas properties file to the new version of jasig cas](#adjust-your-existing-cas-properties-file-to-the-new-version-of-jasig-cas)
-5. [cas clients upgrade](#cas-clients-upgrade)
+5. [Add suport for OpenID delegated authentication](#add-suport-for-OpenID-delegated-authentication)
+6. [cas clients upgrade](#cas-clients-upgrade)
 
-####1. Decide which version of jasig cas do you need
+####Decide which version of jasig cas do you need
 In our case we want to use the jasig cas version with "the best support" for OpenID, **however we have to take into the consideration that Google just deprecated OpenID** (at the end of April 2015, see: https://developers.google.com/identity/protocols/OpenID2) in favour of [OpenID Connect](https://developers.google.com/identity/protocols/OpenIDConnect) and/or: http://openid.net/connect/faq
 
-####2. Setup from scratch a new jasig cas maven overlay project 
+####Setup from scratch a new jasig cas maven overlay project 
+All of my attempts to simply upgrade the existing ALA cas (based on jasig cas 3.4.2) to the latest stable version of jasig cas 4.0.1 failed. Even if you painstakingly upgrade all the `JASIG_CAS_ROOT/src/main/webapp/WEB-INF` xml files, and there are no exceptions of cas deploy, the cas won't work and you get a lot of runtime exceptions without specific details.
+  
+####Port your existing cas modifications to the newly setup cas project
+This was in fact the easiest/smoothest.
 
-####3. Port your existing cas modifications to the newly setup cas project
+####Adjust your existing cas properties file to the new version of jasig cas
 
-####4. Adjust your existing cas properties file to the new version of jasig cas
+####Add suport for OpenID delegated authentication
 
-####5. cas clients upgrade
+references:
+
+https://github.com/leleuj/pac4j   
+https://github.com/leleuj/cas-pac4j-oauth-demo  
+https://wiki.jasig.org/pages/viewpage.action?pageId=56164890  
+
+
+####cas clients upgrade
 TODO
 
 ###old notes
