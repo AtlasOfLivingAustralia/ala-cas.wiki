@@ -20,7 +20,7 @@ In our case we want to use the jasig cas version with "the best support" for Ope
 
 ####Port your existing cas modifications to the newly setup cas project
 
-####Adjust your existing `cas.properties` file to the new version of jasig cas
+####Adjust your existing cas.properties file to the new version of jasig cas
 
 ####TODO: cas clients
 
