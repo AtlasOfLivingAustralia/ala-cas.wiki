@@ -1,14 +1,16 @@
 ###intro
-The purpose of this project is to add OpenID support to Atlas of Living Australia. The system should allow the user to chose either:  
-1. register/login with ALA cas user credentials, or to
-2. let the user to use their existing OpenID credentials 
+The purpose of this project is to add OpenID support to Atlas of Living Australia. The system should allow the user to chose either:
 
-###notes
+1. register/login with ALA cas user credentials, or to
+2. let the user to use their existing OpenID credentials (see http://openid.net/get-an-openid for a list of OpenID providers)
+
+###upgrading existing cas installation/configuration
+
 The best/easiest (if not the only) approach to upgrade your existing cas project is:
 
 1. Decide which version of jasig cas do you need; in our case we want to use the jasig cas version with "the best support" for OpenID, **however we have to take into the consideration that Google just deprecated OpenID** (at the end of April 2015, see: https://developers.google.com/identity/protocols/OpenID2) in favour of [OpenID Connect](https://developers.google.com/identity/protocols/OpenIDConnect)
 2. 
- 
+
 
 
 
