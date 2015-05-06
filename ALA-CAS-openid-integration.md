@@ -1,5 +1,5 @@
 ###intro
-The purpose of this project is to add OpenID support to Atlas of Living Australia. The system should allow the user to chose either:
+The purpose of this project is to add OpenID support to Atlas of Living Australia. The system should allow the user to chose either:  
 1. register/login with ALA cas user credentials, or to
 2. let the user to use their existing OpenID credentials 
 
