@@ -1,5 +1,13 @@
 ###notes
+The best/easiest (if not the only) approach to upgrade your existing cas project is:
+1. Decide which version of jasig cas do you need; in our case we want to use the jasig cas version with "the best support" for OpenID, **however we have to take into the consideration that Google just deprecated OpenID** (at the end of April 2015, see: https://developers.google.com/identity/protocols/OpenID2) in favour of [OpenID Connect](https://developers.google.com/identity/protocols/OpenIDConnect)
+2. 
 
+
+
+
+
+###old notes
 - current version of [jasig cas](http://jasig.github.io/cas) used by [ala-cas](https://github.com/AtlasOfLivingAustralia/ala-cas) is [3.4.2](https://github.com/AtlasOfLivingAustralia/ala-cas/blob/master/pom.xml#L19) - this might be a problem/constraint if some of the functionality related to [openid](http://openid.net) integration is not available in the currently used older version 3.4.2
 - possible jasig cas upgrade:
  - [3.5.3](https://github.com/Jasig/cas/releases/tag/v3.5.3) **simple upgrade, build succeeded, looks promising** has to deploy/install and test this version; we might get lucky; **no we didn't**, it was not starting/running.
