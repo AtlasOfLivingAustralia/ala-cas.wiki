@@ -1,7 +1,9 @@
 ###notes
 The best/easiest (if not the only) approach to upgrade your existing cas project is:
+
 1. Decide which version of jasig cas do you need; in our case we want to use the jasig cas version with "the best support" for OpenID, **however we have to take into the consideration that Google just deprecated OpenID** (at the end of April 2015, see: https://developers.google.com/identity/protocols/OpenID2) in favour of [OpenID Connect](https://developers.google.com/identity/protocols/OpenIDConnect)
 2. 
+ 
 
 
 
