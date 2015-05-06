@@ -13,16 +13,16 @@ The best/easiest (if not the only) approach to upgrade your existing cas project
 4. [Adjust your existing cas properties file to the new version of jasig cas](#adjust-your-existing-cas-properties-file-to-the-new-version-of-jasig-cas)
 5. [cas clients upgrade](#cas-clients-upgrade)
 
-####Decide which version of jasig cas do you need
+####1. Decide which version of jasig cas do you need
 In our case we want to use the jasig cas version with "the best support" for OpenID, **however we have to take into the consideration that Google just deprecated OpenID** (at the end of April 2015, see: https://developers.google.com/identity/protocols/OpenID2) in favour of [OpenID Connect](https://developers.google.com/identity/protocols/OpenIDConnect) and/or: http://openid.net/connect/faq
 
-####Setup from scratch a new jasig cas maven overlay project 
+####2. Setup from scratch a new jasig cas maven overlay project 
 
-####Port your existing cas modifications to the newly setup cas project
+####3. Port your existing cas modifications to the newly setup cas project
 
-####Adjust your existing cas properties file to the new version of jasig cas
+####4. Adjust your existing cas properties file to the new version of jasig cas
 
-####cas clients upgrade
+####5. cas clients upgrade
 TODO
 
 ###old notes
