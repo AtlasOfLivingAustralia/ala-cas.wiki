@@ -63,11 +63,11 @@ This was in fact the easiest/smoothest.
 
 references:
 
-http://www.pac4j.org/#1
-https://github.com/leleuj/pac4j   
-https://github.com/leleuj/cas-pac4j-oauth-demo  
-https://wiki.jasig.org/pages/viewpage.action?pageId=56164890  
-https://github.com/Jasig/cas/blob/master/cas-server-documentation/integration/Delegate-Authentication.md
+- http://www.pac4j.org/#1
+- https://github.com/leleuj/pac4j   
+- https://github.com/leleuj/cas-pac4j-oauth-demo  
+- https://wiki.jasig.org/pages/viewpage.action?pageId=56164890  
+- https://github.com/Jasig/cas/blob/master/cas-server-documentation/integration/Delegate-Authentication.md
 
 ####cas clients upgrade
 TODO
