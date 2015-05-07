@@ -17,7 +17,8 @@ The best/easiest (if not the only) approach to upgrade your existing cas project
 ####Decide which version of jasig cas do you need
 In our case we want to use the jasig cas version with "the best support" for OpenID, **however we have to take into the consideration that Google just deprecated OpenID** (at the end of April 2015, see: https://developers.google.com/identity/protocols/OpenID2) in favour of [OpenID Connect](https://developers.google.com/identity/protocols/OpenIDConnect) and/or: http://openid.net/connect/faq
 
-####Setup from scratch a new jasig cas maven overlay project 
+####Setup from scratch a new jasig cas maven overlay project
+The [jasig cas upgrade info](https://wiki.jasig.org/display/CASUM/Upgrading) is **incomplete**.
 All of my attempts to simply upgrade the existing ALA cas (based on jasig cas 3.4.2) to the latest stable version of jasig cas 4.0.1 failed. Even if you painstakingly upgrade all the `JASIG_CAS_ROOT/src/main/webapp/WEB-INF` xml files, and there are no exceptions on cas deploy, the cas won't work and you get a lot of runtime exceptions without specific details, for example:
 ```
 2015-04-29 01:22:02,089 ERROR [org.jasig.cas.web.init.SafeDispatcherServlet] - <SafeDispatcherServlet: 
