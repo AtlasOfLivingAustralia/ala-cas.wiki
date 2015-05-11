@@ -18,7 +18,19 @@ The best/easiest (if not the only) approach to upgrade your existing cas project
 In our case we want to use the jasig cas version with "the best support" for OpenID, **however we have to take into the consideration that Google just deprecated OpenID** (at the end of April 2015, see: https://developers.google.com/identity/protocols/OpenID2) in favour of [OpenID Connect](https://developers.google.com/identity/protocols/OpenIDConnect) and/or: http://openid.net/connect/faq
 
 ####Setup from scratch a new jasig cas maven overlay project
-The [jasig cas upgrade info](https://wiki.jasig.org/display/CASUM/Upgrading) is **incomplete**.
+1. setup new jasig cas maven overlay project, build, deploy, test it - make sure you can login with static username and password
+2. replace the (test) static username password authentication handler with your existing JDBC authentication handler `org.jasig.cas.adaptors.jdbc.SearchModeSearchDatabaseAuthenticationHandler` (and `passwordEncoder` (custom? default?)) - deploy and verify the login
+  - https://jasig.github.io/cas/4.0.x/installation/Database-Authentication.html
+  - https://github.com/Jasig/cas/wiki/Configuring-Authentication-Components
+3. add OpenID authenticator `org.jasig.cas.support.pac4j.authentication.handler.support.ClientAuthenticationHandler`
+  - https://jasig.github.io/cas/4.0.x/integration/Delegate-Authentication.html `cas-4.0.1`
+  - https://jasig.github.io/cas/development/integration/Delegate-Authentication.html `cas-4.1.0-SNAPSHOT`
+  - https://github.com/leleuj/cas-pac4j-oauth-demo (cas-pac4j-oauth-client-demo)
+  - https://github.com/leleuj/pac4j [supported providers](https://github.com/leleuj/pac4j#providers-supported)
+4. TODO: add & test OpenID Connect (google deprecated OpenId, replacing it with OpenID Connect in April 2015)
+  - https://developers.google.com/identity/protocols/OpenIDConnect
+
+NOTE: The [jasig cas upgrade info](https://wiki.jasig.org/display/CASUM/Upgrading) is **incomplete**.
 All of my attempts to simply upgrade the existing ALA cas (based on jasig cas 3.4.2) to the latest stable version of jasig cas 4.0.1 failed. Even if you painstakingly upgrade all the `JASIG_CAS_ROOT/src/main/webapp/WEB-INF` xml files, and there are no exceptions on cas deploy, the cas won't work and you get a lot of runtime exceptions without specific details, for example:
 ```
 2015-04-29 01:22:02,089 ERROR [org.jasig.cas.web.init.SafeDispatcherServlet] - <SafeDispatcherServlet: 
