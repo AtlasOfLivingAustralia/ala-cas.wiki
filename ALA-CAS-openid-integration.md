@@ -4,7 +4,7 @@ The purpose of this project is to add OpenID support to Atlas of Living Australi
 1. register/login with ALA cas user credentials, or to
 2. let the user to use their existing OpenID credentials (see http://openid.net/get-an-openid for a list of OpenID providers)
 
-![Alt text](images/ala-cas-upgrade-00.svg "ala-cas upgrade overview")
+![Alt text](images/ala-cas-upgrade-00.png "ala-cas upgrade overview")
 
 ##upgrading existing cas installation/configuration
 The best/easiest (if not the only) approach to upgrade your existing cas project is:
